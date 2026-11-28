@@ -6,12 +6,13 @@
 /*   By: sindiaye <sindiaye@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:03:29 by sindiaye          #+#    #+#             */
-/*   Updated: 2026/11/27 18:16:15 by sindiaye         ###   ########.fr       */
+/*   Updated: 2026/11/28 19:18:58 by sindiaye         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "ft_printf.h"
+#include "push_swap.h"
 
 long    ft_atol(char *str)
 {
@@ -39,7 +40,27 @@ long    ft_atol(char *str)
 	return (sign * resultat);
 }
 
-int *parse_numbers(int argc, char **argv)
+int ft_num_len(char **argv)
+{
+    int i;
+    int j;
+    int num_len;
+    char    **tokens;
+
+    i = 1;
+    num_len = 0;
+    while (argv[i])
+    {
+        tokens = ft_split(argv[i], ' ');
+        j = 0;
+        while (tokens[j++])
+            num_len++;
+        i++;
+    }
+    return (num_len);
+}
+
+int *parse_numbers(char **argv)
 {
     int i;
     int j;
@@ -48,26 +69,47 @@ int *parse_numbers(int argc, char **argv)
     int *numbers;
     char    **tokens;
 
-    i = 1;
-    while (argv[i])
-    {
-        num_len += ft_strlen(argv[i]);
-        i++;
-    }
+    num_len = ft_num_len(argv);
     numbers = malloc(num_len * sizeof(int));
     if (!numbers)
         return (NULL);
     i = 1;
+    k = 0;
     while (argv[i])
     {
         tokens = ft_split(argv[i], ' ');
         j = 0;
         while (tokens[j])
         {
-            if (is_valid_number(tokens[j]) && is_valid_int(tokens[j]))
-                numbers[k++] = (int)tokens[j++];
+            if (is_valid_number(tokens[j]))
+                numbers[k++] = (int)ft_atol(tokens[j++]);
+            else
+            {
+                ft_printf("%s\n", "Error");
+                return (NULL);
+            }
         }
+        i++;
     }
     return (numbers);
 }
 
+int main(int argc, char **argv)
+{
+    (void)argc;
+    int *numbers;
+    int i;
+
+    //ft_printf("num of numbers: %d\n", ft_num_len(argv));
+    numbers = parse_numbers(argv);
+    if (!numbers)
+    {
+        return (0);
+    }
+    i = 0;
+    while (i < ft_num_len(argv))
+    {
+        ft_printf("%d\n", numbers[i]);
+        i++;
+    }
+}
