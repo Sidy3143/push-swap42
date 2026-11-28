@@ -6,7 +6,7 @@
 /*   By: sindiaye <sindiaye@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:03:29 by sindiaye          #+#    #+#             */
-/*   Updated: 2026/11/28 19:18:58 by sindiaye         ###   ########.fr       */
+/*   Updated: 2026/11/28 19:29:04 by sindiaye         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,11 @@ int ft_num_len(char **argv)
     return (num_len);
 }
 
+void    ft_free_split(char **tokens)
+{
+    
+}
+
 int *parse_numbers(char **argv)
 {
     int i;
@@ -89,6 +94,7 @@ int *parse_numbers(char **argv)
                 return (NULL);
             }
         }
+        ft_free_split(tokens);
         i++;
     }
     return (numbers);
