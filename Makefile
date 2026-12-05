@@ -1,30 +1,27 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -g -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror
 
 LIBFT_DIR = libft
-PRINTF_DIR = printf42
 
 LIBFT = $(LIBFT_DIR)/libft.a
-PRINTF = $(PRINTF_DIR)/libftprintf.a
 
-INCLUDES = -I. -I$(LIBFT_DIR) -I$(PRINTF_DIR)
+INCLUDES = -I. -I$(LIBFT_DIR)
 
-SRCS = parsing.c validate.c
+SRCS = parsing.c validate.c alg_utils.c bucket_sort_utils.c complex_alg.c medium_alg.c operations.c \
+		print_op.c print_op2.c print_op3.c simple_alg.c stack.c main.c \
+		adaptive_alg.c bench.c disorder.c insert_sort.c parse_options.c sort3.c
 
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS) $(LIBFT) $(PRINTF)
-	$(CC) $(CFLAGS) $(OBJS) $(PRINTF) $(LIBFT) -o $(NAME)
+$(NAME): $(OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
-
-$(PRINTF):
-	$(MAKE) -C $(PRINTF_DIR)
 
 %.o: %.c
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
@@ -32,12 +29,10 @@ $(PRINTF):
 clean:
 	rm -f $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) clean
-	$(MAKE) -C $(PRINTF_DIR) clean
 
 fclean: clean
 	rm -f $(NAME)
 	$(MAKE) -C $(LIBFT_DIR) fclean
-	$(MAKE) -C $(PRINTF_DIR) fclean
 
 re: fclean all
 
